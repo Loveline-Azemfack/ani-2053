@@ -1,0 +1,9 @@
+Cinquante :
+images : 50, bytes : 51832, write : 0.328 ms, read : 0.233 ms
+images : 50, bytes : 51832, write : 0.350 ms, read : 0.237 ms
+images : 50, bytes : 51832, write : 0.362 ms, read : 0.227 ms
+
+Deux cents :
+images : 200, bytes : 207232, write : 1.412 ms, read : 1.059 ms
+images : 200, bytes : 207232, write : 1.349 ms, read : 1.026 ms
+images : 200, bytes : 207232, write : 1.359 ms, read : 1.047 ms

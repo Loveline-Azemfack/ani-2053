@@ -1,0 +1,7 @@
+La ligne refusée : apercu-temps-reel
+
+Ma défense :
+Je comprends que tu souhaites voir immédiatement les changements apportés aux images. Cependant, cette amélioration demanderait beaucoup de travail pour un avantage qui ne concerne pas encore les besoins les plus importants. Je préfère donc consacrer nos efforts à rendre l'exportation et la manipulation des images plus fiables.
+
+Ce que je propose à la place :
+Je propose de conserver un aperçu actualisé lorsque l'utilisateur demande explicitement une mise à jour, plutôt que de recalculer automatiquement l'affichage après chaque modification.

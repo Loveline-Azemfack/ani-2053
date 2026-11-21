@@ -1,0 +1,10 @@
+MAINTENANT export-image SUPPOSEE
+MAINTENANT socle-export SUPPOSEE
+MAINTENANT annuler-deplacement SUPPOSEE
+DECOUPER application-miroirs OBSERVEE
+DECOUPER filtre-images SUPPOSEE
+DECOUPER recherche-images SUPPOSEE
+ON_NE_LE_FAIT_PAS raccourcis-clavier SUPPOSEE
+ON_NE_LE_FAIT_PAS historique-modifications SUPPOSEE
+ON_NE_LE_FAIT_PAS apercu-temps-reel SUPPOSEE
+VERDICT HONNETE

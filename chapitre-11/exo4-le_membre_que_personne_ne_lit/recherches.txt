@@ -1,0 +1,67 @@
+Dépôt : D:/Projets/Rihen/Nkentseu
+
+Commit relevé précédemment : 93dfec7f5
+
+1. Recherche de GetFlipX dans Kernel
+
+Commande :
+git grep -n "GetFlipX" -- Kernel/
+
+Résultat :
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Batch/NkBatchRenderer2D.cpp:623: if (sprite.GetFlipX()) {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.cpp:51: bool NkSprite::GetFlipX() const {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:82: bool GetFlipX() const;
+
+Conclusion : GetFlipX est bien lu dans NkBatchRenderer2D.cpp. Ce n'est pas un candidat.
+
+2. Recherche de sourcePath dans NkRef
+
+Commande :
+git grep -n "sourcePath" -- Applications/NkRef/
+
+Résultat :
+Applications/NkRef/src/NkRef/NkRefBoard.h:44: NkString sourcePath;
+Applications/NkRef/src/NkRef/NkRefBoard.h:65: AddItem(... sourcePath)
+Applications/NkRef/src/NkRef/NkRefBoard.h:71: it.sourcePath = sourcePath;
+
+Conclusion : aucune lecture du champ sourcePath n'apparaît dans NkRef.
+
+3. Recherche de id dans NkRef
+
+Commande :
+git grep -n "\.id" -- Applications/NkRef/
+
+Résultat :
+Applications/NkRef/src/NkRef/NkRefBoard.h:67: it.id = mNextId++;
+Applications/NkRef/src/NkRef/NkRefBoard.h:73: return it.id;
+
+Les deux appels à AddItem dans main.cpp ne récupèrent pas la valeur retournée.
+
+4. Vérification de widthWorld
+
+Commande :
+git grep -n "widthWorld" -- Applications/NkRef/
+
+Résultat :
+Applications/NkRef/src/NkRef/NkRefBoard.h:53: float32 widthWorld = 3.0f;
+Applications/NkRef/src/NkRef/NkRefBoard.h:331: void BeginStroke(... float32 widthWorld,
+Applications/NkRef/src/NkRef/NkRefBoard.h:337: s.widthWorld = widthWorld;
+Applications/NkRef/src/NkRef/NkRefFile.h:139: PutF32(out, st.widthWorld);
+Applications/NkRef/src/NkRef/NkRefFile.h:209: st.widthWorld = r.F32();
+Applications/NkRef/src/NkRef/main.cpp:1851: const float32 wpx = st.widthWorld * view.zoom;
+
+Conclusion : widthWorld est utilisé. Il ne constitue pas un candidat.
+
+5. Recherche complémentaire dans les ressources du moteur
+
+Commande :
+git grep -n "Get[A-Z]" -- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/
+
+Résultat pertinent :
+NkSprite.cpp:51 : GetFlipX
+NkSprite.cpp:55 : GetFlipY
+NkFont.cpp:205 : GetKerning
+NkFont.cpp:211 : GetLineHeight
+NkFont.cpp:218 : GetAtlasTexture
+
+Les getters de retournement sont utilisés par le moteur de rendu. Cette recherche ne permet pas de confirmer un troisième champ inutilisé.

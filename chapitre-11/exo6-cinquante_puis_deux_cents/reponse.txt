@@ -1,0 +1,13 @@
+Le protocole :
+J'ai construit une planche contenant 50 images, puis une autre contenant 200 images. Chaque image mesure 100 × 80 pixels et utilise 1 000 octets de données source. Pour chaque configuration, j'ai effectué 20 sérialisations suivies de 20 désérialisations. J'ai divisé les temps obtenus par 20 pour calculer les moyennes. Enfin, j'ai répété chaque expérience trois fois.
+
+L'écart entre mes trois mesures :
+Pour 50 images, l'écart entre les temps d'écriture est de 0,034 ms (de 0,328 à 0,362 ms). Pour la lecture, il est de 0,010 ms (de 0,227 à 0,237 ms).
+Pour 200 images, l'écart en écriture est de 0,063 ms (de 1,349 à 1,412 ms). Pour la lecture, il est de 0,033 ms (de 1,026 à 1,059 ms). Ces variations restent faibles par rapport aux temps mesurés.
+
+Ce que coûtent quatre fois plus d'images :
+En passant de 50 à 200 images, le nombre d'images et la taille des données sont multipliés par quatre : 51 832 octets deviennent 207 232 octets.
+Le temps moyen d'écriture passe de 0,347 ms à 1,373 ms, soit environ quatre fois plus. Le temps moyen de lecture passe de 0,232 ms à 1,044 ms, soit environ 4,5 fois plus.
+
+Ce qui deviendrait limitant en premier :
+Les mesures montrent que les temps d'écriture et de lecture augmentent avec le nombre d'images. Pour un nombre beaucoup plus important d'images, le temps de traitement et la mémoire nécessaire pour conserver les données pourraient devenir limitants. Il s'agit d'une hypothèse, car les expériences réalisées ne permettent pas encore de déterminer la limite réelle du système.

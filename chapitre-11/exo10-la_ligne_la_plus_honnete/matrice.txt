@@ -1,0 +1,10 @@
+9
+application-miroirs 4 3 OBSERVEE MANQUE
+export-image 4 2 SUPPOSEE MANQUE
+filtre-images 3 3 SUPPOSEE MANQUE
+recherche-images 3 4 SUPPOSEE MANQUE
+annuler-deplacement 3 2 SUPPOSEE MANQUE
+raccourcis-clavier 2 3 SUPPOSEE MANQUE
+apercu-temps-reel 2 5 SUPPOSEE MANQUE
+historique-modifications 2 4 SUPPOSEE MANQUE
+socle-export 1 2 SUPPOSEE SOCLE export-image

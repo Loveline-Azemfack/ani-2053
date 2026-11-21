@@ -1,0 +1,15 @@
+Membre : NkRefItem::sourcePath
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:71
+Lu par : personne (dans NkRef)
+Verdict : inutile
+
+Preuve : La recherche de sourcePath dans Applications/NkRef ne révèle aucune lecture du champ. Il est renseigné lors de l'ajout d'un élément, mais aucune utilisation ultérieure n'a été trouvée.
+
+Membre : NkRefItem::id
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:67
+Lu par : personne (les appels à AddItem ignorent la valeur retournée)
+Verdict : défaut
+
+Preuve : L'identifiant est généré puis retourné par AddItem. Cependant, les deux appels repérés dans main.cpp ne récupèrent pas cette valeur, ce qui rend ce retour inutile dans ces utilisations.
+
+Ce que la lecture seule n'aurait pas montré : Une lecture des déclarations aurait pu faire croire que sourcePath et id étaient utiles. La recherche des écritures et des lectures dans le code révèle que sourcePath n'est pas exploité et que la valeur retournée par AddItem est ignorée par ses appelants.
