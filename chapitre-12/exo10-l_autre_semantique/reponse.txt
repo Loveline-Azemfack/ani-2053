@@ -1,0 +1,5 @@
+La fenêtre de chacune : Pour la sémantique depuis la dernière sauvegarde, la fenêtre est de 0 seconde. Pour la sémantique depuis la dernière modification, elle est de 59 secondes.
+
+Ce que perd l'artiste qui part déjeuner : Avec la sémantique depuis la dernière sauvegarde, les modifications sont sauvegardées à l'appel 150, avant son départ à l'appel 170. Avec la sémantique depuis la dernière modification, la sauvegarde arrive à l'appel 209. L'artiste risque donc de perdre les 20 secondes de travail effectuées entre les appels 150 et 170.
+
+La sémantique que je garde : Je garde la sémantique depuis la dernière sauvegarde. Elle permet de sauvegarder les modifications dès que l'intervalle prévu depuis la dernière sauvegarde est atteint. Elle protège mieux le travail de l'artiste qui doit s'absenter.

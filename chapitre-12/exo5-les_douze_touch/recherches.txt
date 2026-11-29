@@ -1,0 +1,141 @@
+﻿Commit étudié :
+Commande :
+git log -1 --format=%h
+
+Sortie :
+93dfec7f5
+
+
+Les appels :
+
+Commande :
+git grep -n -E "AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes" -- Applications/NkRef/src/NkRef/main.cpp
+
+Sortie :
+Applications/NkRef/src/NkRef/main.cpp:646:              board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:688:              board.AddItem(world, clip.width, clip.height, NkString());
+Applications/NkRef/src/NkRef/main.cpp:715:              board.MoveSelected({dx / view.zoom, dy / view.zoom});
+Applications/NkRef/src/NkRef/main.cpp:720:              board.RemoveSelected(removed);
+Applications/NkRef/src/NkRef/main.cpp:753:              const int32 other = board.RaiseActive(up);
+Applications/NkRef/src/NkRef/main.cpp:1134:                                     board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+Applications/NkRef/src/NkRef/main.cpp:1229:                                             board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom)
+Applications/NkRef/src/NkRef/main.cpp:1277:                                     board.MirrorSelected(true);
+Applications/NkRef/src/NkRef/main.cpp:1280:                                     board.MirrorSelected(false);
+Applications/NkRef/src/NkRef/main.cpp:1305:                                     board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1366:                     board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1430:                                     board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1464:                                     board.UndoStroke();
+Applications/NkRef/src/NkRef/main.cpp:1468:                                     board.ClearStrokes();
+
+
+Ce que le fichier garde :
+
+Commande :
+git grep -n -A 8 -B 5 "NkRefSerialize(" -- Applications/NkRef/src/NkRef/main.cpp
+
+Sortie :
+Applications/NkRef/src/NkRef/main.cpp-914-                      nkref::NkRefFileImage im;
+Applications/NkRef/src/NkRef/main.cpp-915-                      im.data = sources[i].Data();
+Applications/NkRef/src/NkRef/main.cpp-916-                      im.size = sources[i].Size();
+Applications/NkRef/src/NkRef/main.cpp-917-                      imgs.PushBack(im);
+Applications/NkRef/src/NkRef/main.cpp-918-              }
+Applications/NkRef/src/NkRef/main.cpp:919:              nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+Applications/NkRef/src/NkRef/main.cpp-920-              NkVector<nk_uint8> bytes;
+Applications/NkRef/src/NkRef/main.cpp-921-              bytes.Resize(out.Size());
+Applications/NkRef/src/NkRef/main.cpp-922-              for (usize i = 0; i < out.Size(); ++i)
+Applications/NkRef/src/NkRef/main.cpp-923-                      bytes[i] = out[i];
+Applications/NkRef/src/NkRef/main.cpp-924-              if (!NkFile::WriteAllBytes(path.CStr(), bytes)) {
+Applications/NkRef/src/NkRef/main.cpp-925-                      logger.Warn("[NkRef] ecriture impossible : %s", path.CStr());
+Applications/NkRef/src/NkRef/main.cpp-926-                      return false;
+
+
+Extrait de NkRefFile.h :
+
+94:     /// SÃ©rialise la planche complÃ¨te. `images[i]` = octets source de
+95:     /// `board.items[i]` (MÃŠME index, la glue les tient alignÃ©s).
+96:     inline void NkRefSerialize(NkVector<uint8> &out, const NkRefBoard &board, const NkRefFileImage *images,
+97:                                                        const NkRefView &view, bool darkTheme, bool showGrid = true) {
+98:             using namespace detail;
+99:             out.Clear();
+100:            PutU8(out, 'N');
+101:            PutU8(out, 'K');
+102:            PutU8(out, 'R');
+103:            PutU8(out, 'F');
+104:            PutU32(out, 1u); // version
+105:            PutF32(out, view.center.x);
+106:            PutF32(out, view.center.y);
+107:            PutF32(out, view.zoom);
+108:            PutU8(out, darkTheme ? 1 : 0);
+109:            // Grille : encodÃ©e Â« cachÃ©e Â» (1) dans un octet de RÃ‰SERVE de la v1,
+110:            // pour que les fichiers dÃ©jÃ  enregistrÃ©s (rÃ©serve = 0) gardent la
+111:            // grille AFFICHÃ‰E et restent identiques Ã  l'octet prÃ¨s au round-trip.
+112:            PutU8(out, showGrid ? 0 : 1);
+113:            PutU8(out, 0);
+114:            PutU8(out, 0);
+115:            PutU32(out, (uint32)board.items.Size());
+116:            for (usize i = 0; i < board.items.Size(); ++i) {
+117:                    const NkRefItem &it = board.items[i];
+118:                    PutF32(out, it.pos.x);
+119:                    PutF32(out, it.pos.y);
+120:                    PutF32(out, it.scale);
+121:                    PutF32(out, it.rotationDeg);
+122:                    PutF32(out, it.opacity);
+123:                    PutU8(out, it.mirrorX ? 1 : 0);
+124:                    PutU8(out, it.mirrorY ? 1 : 0);
+125:                    PutU8(out, 0);
+126:                    PutU8(out, 0);
+127:                    PutU32(out, it.texW);
+128:                    PutU32(out, it.texH);
+129:                    PutU32(out, (uint32)images[i].size);
+130:                    PutBytes(out, images[i].data, images[i].size);
+131:            }
+132:            PutU32(out, (uint32)board.strokes.Size());
+133:            for (usize s = 0; s < board.strokes.Size(); ++s) {
+134:                    const NkRefStroke &st = board.strokes[s];
+135:                    PutU8(out, st.r);
+136:                    PutU8(out, st.g);
+137:                    PutU8(out, st.b);
+138:                    PutU8(out, st.a);
+139:                    PutF32(out, st.widthWorld);
+140:                    PutU32(out, (uint32)st.points.Size());
+141:                    for (usize p = 0; p < st.points.Size(); ++p) {
+142:                            PutF32(out, st.points[p].x);
+143:                            PutF32(out, st.points[p].y);
+144:                    }
+145:            }
+
+
+L'étoile :
+
+Commande :
+git grep -n "boardDirty = true" -- Applications/NkRef/src/NkRef/main.cpp
+
+Sortie :
+Applications/NkRef/src/NkRef/main.cpp:649:              boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:691:              boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:728:                      boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:761:                      boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1207:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1278:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1281:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1306:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1367:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1431:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1465:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1469:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1476:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1478:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1480:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1615:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1699:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1701:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1703:                                             boardDirty = true;
+
+
+Autres vérifications :
+
+La recherche des champs it.scale, it.rotationDeg, it.opacity, mirrorX et mirrorY montre que les transformations et les réglages de l'image modifient directement les données enregistrées.
+
+La recherche des appels à NkRefBoard.h confirme les opérations de la planche : ajout, déplacement, miroir, suppression, profondeur, rangement et gestion des traits.
+
+La lecture de NkRefFile.h confirme que la caméra, le thème et la grille sont également enregistrés dans le fichier .nkref.

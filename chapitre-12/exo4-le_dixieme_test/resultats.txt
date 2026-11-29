@@ -1,0 +1,11 @@
+1. Aucune sauvegarde sans modification OK
+2. Pas de sauvegarde avant l'intervalle OK
+3. Sauvegarde a l'intervalle OK
+4. Pas de nouvelle sauvegarde sans modification OK
+5. Sauvegarde immediate apres une longue attente OK
+6. Saved annule la sauvegarde en attente OK
+7. Le chemin de sauvegarde est different OK
+8. Le chemin de sauvegarde commence par le document OK
+9. Un document sans nom possede une sauvegarde OK
+10. Une duree negative ne fait pas avancer le compteur OK
+TOUS LES TESTS PASSENT

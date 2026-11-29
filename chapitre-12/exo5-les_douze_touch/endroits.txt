@@ -1,0 +1,25 @@
+﻿main.cpp:646 ajout ETOILE
+main.cpp:688 ajout ETOILE
+main.cpp:715 déplacement ETOILE
+main.cpp:1248 échelle ETOILE
+main.cpp:1263 rotation ETOILE
+main.cpp:1277 miroir ETOILE
+main.cpp:1475 opacité ETOILE
+main.cpp:720 suppression ETOILE
+main.cpp:753 profondeur ETOILE
+main.cpp:1305 rangement ETOILE
+main.cpp:1134 trait ETOILE
+main.cpp:1468 effacement ETOILE
+
+main.cpp:1004 ouverture SANS_ETOILE
+
+Le treizième :
+main.cpp:1302 grille
+
+Comment je l'ai trouvé :
+J'ai comparé les changements effectués dans main.cpp avec les données réellement écrites par NkRefSerialize dans NkRefFile.h. J'ai constaté que showGrid est enregistré dans le fichier .nkref à la ligne 112 de NkRefFile.h. Pourtant, le changement de la grille à la ligne 1302 de main.cpp ne déclenche pas boardDirty = true. La grille est donc une donnée persistée qui échappe au suivi de l'étoile.
+
+Ce que l'étoile change au branchement :
+Touch() doit être appelé chaque fois qu'une donnée persistée de la planche est réellement modifiée : ajout, déplacement, transformation, suppression, rangement ou modification des traits. Il doit aussi être appelé lorsqu'une donnée persistée comme la caméra, le thème ou la grille change. L'appel doit être placé au moment de la modification effective, et non simplement au moment où une commande ou un événement est reçu.
+
+L'étoile signale qu'il existe des modifications non enregistrées. Elle ne sauvegarde pas les données elle-même et ne détecte pas automatiquement les modifications directes. Sans appel à Touch(), une modification peut être présente dans les données sérialisées sans que l'étoile apparaisse.

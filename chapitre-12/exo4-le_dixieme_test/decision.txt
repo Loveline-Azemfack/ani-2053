@@ -1,0 +1,8 @@
+Le dixième test :
+Nous avons choisi de tester le comportement du composant lorsqu'il reçoit une durée négative. Le compteur de temps doit ignorer cette durée et ne doit donc pas avancer. Le test vérifie qu'une sauvegarde ne se déclenche pas trop tôt à cause d'une valeur négative.
+
+Il passait du premier coup :
+Oui. Le test a réussi dès sa première exécution. Les dix tests affichent OK et le programme affiche TOUS LES TESTS PASSENT.
+
+La décision :
+Le code et le test sont cohérents avec le comportement attendu. Le composant ignore les durées négatives, ce qui protège le compteur de temps contre une valeur invalide. Nous conservons donc cette implémentation.
