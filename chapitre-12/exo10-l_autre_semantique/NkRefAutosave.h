@@ -31,4 +31,4 @@ private:
     float m_interval;
     float m_elapsed;
     bool m_changed;
-};
+}; //fin
