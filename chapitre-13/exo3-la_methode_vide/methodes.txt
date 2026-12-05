@@ -1,0 +1,17 @@
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:12 NkNoopCameraBackend::Shutdown JUSTIFIEE COMMENTEE
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:19 NkNoopCameraBackend::SetHotPlugCallback JUSTIFIEE COMMENTEE
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:35 NkNoopCameraBackend::SetFrameCallback JUSTIFIEE COMMENTEE
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:60 NkNoopCameraBackend::StopVideoRecord JUSTIFIEE COMMENTEE
+
+Applications/NKCode/src/NKCode/Project/NkLogSink.h:65 NkOutputSink::SetFormatter SUSPECTE COMMENTEE
+
+La plus suspecte : NkOutputSink::SetFormatter. L'interface NkISink promet que cette méthode adopte le formatter transmis et en prend la propriété. Pourtant, NkOutputSink ignore le formatter reçu. Un utilisateur peut donc croire que son formatter personnalisé sera utilisé alors que ce n'est pas le cas.
+
+Ce que j'ai lu pour trancher :
+- Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h
+- Kernel/Runtime/NKCamera/src/NKCamera/NKICameraBackend.h
+- Applications/NKCode/src/NKCode/Project/NkLogSink.h
+- Kernel/System/NKLogger/src/NKLogger/NkSink.h

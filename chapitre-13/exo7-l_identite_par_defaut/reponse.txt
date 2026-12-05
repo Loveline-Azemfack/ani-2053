@@ -1,0 +1,11 @@
+L'identité est-elle exacte :
+L'identité est mathématiquement exacte dans le cas testé : lorsque le centre de la vue correspond au centre de la fenêtre et que sa taille correspond aux dimensions de la fenêtre, chaque point doit retrouver ses coordonnées initiales.
+En pratique, les calculs en virgule flottante entraînent de très faibles imprécisions. Les quatre tests présentent un écart maximal inférieur à 0,001 pixel. L'identité est donc respectée avec une très grande précision, mais pas toujours exactement au niveau numérique.
+
+Ce que le test autorise :
+On peut conclure que la projection par défaut conserve les coordonnées avec une très grande précision pour les quatre dimensions testées : 800x600, 1280x720, 1920x1080 et 333x217.
+Le test du zoom x2 montre également que la projection change lorsque la taille de la vue est réduite : l'écart maximal observé est de 400 pixels.
+
+Ce que le test ne prouve pas :
+Ce test ne vérifie pas toutes les transformations possibles. Il ne permet pas de conclure sur le comportement des rotations, des déplacements du centre ou des viewports de dimensions différentes.
+Il ne prouve pas non plus que les résultats seront identiques sur toutes les plateformes et tous les compilateurs.

@@ -1,0 +1,17 @@
+commit : 93dfec7f5
+
+Le symptôme :
+La méthode EnqueuePriority annonce une priorité comprise entre -2 et +2. La documentation indique que les tâches de priorité élevée doivent être traitées avant les tâches de priorité basse. Pourtant, le témoin montre que cet ordre n'est pas toujours respecté.
+
+Le témoin :
+Le programme utilise un seul worker et un sémaphore initialisé à zéro pour bloquer son démarrage. Il soumet ensuite deux tâches, l'une de priorité basse (-2), l'autre de priorité haute (+2). Deux essais sont effectués en inversant leur ordre de soumission.
+Résultat : lorsque la tâche basse est soumise en premier, elle s'exécute en premier. Lorsque la tâche haute est soumise en premier, elle s'exécute en premier. Le premier essai échoue et le second réussit.
+
+Ce que j'ai éliminé :
+Le test utilise un seul worker : le résultat ne provient donc pas d'une compétition entre plusieurs workers. Le sémaphore confirme que la première tâche a commencé et attend avant la soumission des deux tâches à comparer.
+
+Ce que je soupçonne :
+Dans NkThreadPool.cpp, EnqueuePriority transmet la tâche à Enqueue(), puis ignore explicitement le paramètre priority. Les tâches sont donc ajoutées sans mécanisme de classement selon leur priorité. Cela explique les résultats observés.
+
+Ce que je n'ai pas vérifié :
+Je n'ai pas vérifié le comportement de toutes les autres méthodes d'ordonnancement du moteur, ni les conséquences de cette implémentation dans des applications réelles. Les essais portent uniquement sur deux tâches et deux ordres de soumission.

@@ -1,0 +1,29 @@
+commit : 93dfec7f5
+
+La commande :
+
+$files = git ls-files "*.h" "*.cpp"
+$total = 0
+
+foreach ($file in $files) {
+    if (Test-Path $file) {
+        $content = Get-Content $file -Raw -ErrorAction SilentlyContinue
+
+        if ($null -ne $content) {
+            $matches = [regex]::Matches(
+                $content,
+                '(?s)\boverride\b[^{};]{0,300}\{\s*\}'
+            )
+
+            foreach ($match in $matches) {
+                $line = ($content.Substring(0, $match.Index) -split "`n").Count
+                Write-Output "$file`:$line"
+                $total++
+            }
+        }
+    }
+}
+
+Write-Output "TOTAL : $total"
+
+Le nombre trouvé : 76
