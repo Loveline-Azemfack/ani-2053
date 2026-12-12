@@ -1,0 +1,36 @@
+PROJET : NkEchecs
+
+COMMIT : 93dfec7f5
+
+DATE DE COLLECTE : 12/12/2026
+
+Le fichier de projet :
+NkEchecs.jenga configure la compilation du jeu en C++17 et déclare plusieurs plateformes : Windows, Linux, macOS, Android, iOS, HarmonyOS et Web. Ces déclarations ne prouvent pas que le jeu a été testé sur chacune d'elles.
+
+Le main :
+main.cpp constitue uniquement le point d'entrée. Il définit les informations de l'application et lance NkEchecsJeu avec NkCanvasApp::Run.
+
+Les en-têtes :
+- NkEchecsRegles.h : définit les pièces, les camps, les coups, les états et les structures nécessaires aux règles.
+- NkEchecsEcran.h : définit les couleurs, la géométrie, les éléments visuels et les données transmises à l'écran.
+- NkEchecsJeu.h : définit la classe principale qui coordonne la partie et les interactions.
+- NkEchecsBanc.h : déclare la fonction qui lance les tests.
+
+Les tests :
+NkEchecsBanc.cpp contient un banc de vérification indépendant de l'affichage. Il vérifie notamment les valeurs PERFT, le roque, la prise en passant, la promotion, l'échec et mat, le pat, les coups illégaux et la mise en page sur différentes tailles d'écran.
+
+Le rapport règles/glue :
+- Règles : 749 lignes (NkEchecsRegles.cpp et NkEchecsRegles.h).
+- Affichage et application : 1 226 lignes (écran, jeu et main).
+- Banc de tests : 380 lignes.
+- Configuration Jenga : 214 lignes.
+
+Ce que je sais :
+Le projet est organisé en modules distincts. Le module des règles calcule les coups légaux et gère les principales règles des échecs : déplacements, roque, prise en passant, promotion, échec, mat, pat et nulles par matériel insuffisant ou règle des 50 coups.
+
+Le module écran calcule la disposition des éléments et dessine le plateau et les pièces. Le module jeu gère les interactions, les modes de jeu, les animations et les tours de l'ordinateur.
+
+Le jeu propose trois modes : joueur contre ordinateur, deux joueurs sur le même écran et ordinateur contre ordinateur.
+
+Ce que j'ignore encore :
+La nulle par répétition de position n'est pas implémentée. Le code le signale explicitement. Je ne peux pas non plus confirmer, à partir de la collecte seule, que toutes les plateformes déclarées fonctionnent réellement ni que tous les tests passent à l'exécution.

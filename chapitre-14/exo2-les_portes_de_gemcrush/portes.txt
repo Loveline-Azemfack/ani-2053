@@ -1,0 +1,17 @@
+commit : 93dfec7f5
+
+Minutes : 46min 34s
+
+Le fichier de projet : GemCrush est une application graphique développée en C++17 avec le framework Nkentseu. Le projet utilise plusieurs modules, notamment NKWindow, NKCanvas, NKEvent et NKGui. Il prévoit plusieurs plateformes, dont Windows, Linux, Android et iOS.
+
+Le main : Le fichier main.cpp contient le point d'entrée nkmain et coordonne le fonctionnement général du jeu. Il initialise la fenêtre, le rendu, l'interface, l'audio et la progression, puis gère les écrans, les événements, les règles et le dessin dans une boucle principale. Il contient également un banc de huit tests accessibles avec --selftest.
+
+Les en-têtes : Les neuf en-têtes sont répartis en deux groupes. Les quatre fichiers hors du dossier Ui organisent la logique du jeu : NkGem.h définit les gemmes, NkGemBoard.h gère le plateau, NkGemLevels.h définit les niveaux et la progression, tandis que NkMatchFinder.h détecte les combinaisons. Les cinq fichiers de Ui gèrent l'apparence des gemmes, le son, l'interface de jeu, les écrans et le thème graphique. Cette organisation sépare les règles du jeu de leur présentation.
+
+Les tests : Aucun dossier ni fichier de test séparé n'a été trouvé dans Applications/GemCrush. Le fichier main.cpp contient cependant une fonction RunSelfTest() qui regroupe huit cas de test. Ils vérifient notamment les échanges de gemmes, la détection des combinaisons, la génération des niveaux et le fonctionnement du chronomètre. Ils sont accessibles avec l'option --selftest.
+
+Le rapport règles/glue : 2469 / 3763
+
+Ce que je sais : GemCrush est un jeu développé avec Nkentseu. Son point d'entrée est nkmain. Le programme sépare la logique du jeu de sa présentation graphique. Le plateau, les gemmes, les niveaux et la détection des combinaisons sont organisés dans des en-têtes distincts. L'interface, les effets visuels et le son sont regroupés dans Ui. Le jeu propose trois écrans principaux : Menu, Map et Game.
+
+Ce que j'ignore encore : Je ne connais pas encore en détail l'implémentation interne des fonctions définies dans les en-têtes, car je n'ai pas exploré les autres fichiers .cpp. Je n'ai pas non plus vérifié personnellement le résultat de l'exécution des huit tests internes ni le fonctionnement effectif du jeu sur chacune des plateformes déclarées.
