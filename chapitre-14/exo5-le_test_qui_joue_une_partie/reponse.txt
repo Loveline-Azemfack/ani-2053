@@ -1,0 +1,10 @@
+commit : 93dfec7f5
+
+Ce que le banc vérifie déjà :
+Le banc vérifie les principales règles du jeu : position initiale, prise obligatoire, rafle maximale, prise arrière, déplacement, dame volante, promotion et défaite lorsqu'un camp n'a plus de coup légal. Il teste également une partie partielle.
+
+Ce que mon test ajoute :
+Mon test joue une partie complète en choisissant toujours le premier coup légal. Il vérifie que la partie se termine correctement et rejoue la partie pour comparer les résultats.
+
+Ce qu'il ne protège pas :
+Il ne vérifie pas toutes les parties possibles ni toutes les suites de coups. Il ne vérifie pas non plus le fonctionnement de l'interface graphique.
