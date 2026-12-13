@@ -1,36 +1,46 @@
-PROJET : NkEchecs
+commit : 93dfec7f5
 
-COMMIT : 93dfec7f5
+Les modules composés :
+NKCanvas, NKGui, NKEvent, NKContainers, NKCore, NKLogger, NKAudio.
 
-DATE DE COLLECTE : 12/12/2026
+La commande :
+git grep -n '^#include' -- Applications/NkEchecs/src/Echecs
 
-Le fichier de projet :
-NkEchecs.jenga configure la compilation du jeu en C++17 et déclare plusieurs plateformes : Windows, Linux, macOS, Android, iOS, HarmonyOS et Web. Ces déclarations ne prouvent pas que le jeu a été testé sur chacune d'elles.
+git grep -n -i -E 'contains|containspoint|pointinrect|isinside|dansrect|hit.?test|point.?in.?box|NkTexteLargeur|NkTexteDansBoite' -- Kernel/Foundation/NKMath Kernel/Runtime/NKCanvas Kernel/Runtime/NKGui Kernel/Runtime/NKUI
 
-Le main :
-main.cpp constitue uniquement le point d'entrée. Il définit les informations de l'application et lance NkEchecsJeu avec NkCanvasApp::Run.
+git grep -n -i -E 'point.*(row|column|cell|grid)|grid.*(point|cell)|cell.*(index|position)|floor.*(/|cell)|static_cast<int32>.*(/|cell)' -- Kernel/Foundation/NKMath Kernel/Runtime/NKCanvas Kernel/Runtime/NKGui Kernel/Runtime/NKUI
 
-Les en-têtes :
-- NkEchecsRegles.h : définit les pièces, les camps, les coups, les états et les structures nécessaires aux règles.
-- NkEchecsEcran.h : définit les couleurs, la géométrie, les éléments visuels et les données transmises à l'écran.
-- NkEchecsJeu.h : définit la classe principale qui coordonne la partie et les interactions.
-- NkEchecsBanc.h : déclare la fonction qui lance les tests.
+git grep -n -i -E 'safeArea|LayoutInfo|Calculer.*Layout|Compute.*Layout|Calculate.*Layout|IsPortrait|orientation' -- Kernel/Runtime/NKCanvas Kernel/Runtime/NKGui Kernel/Runtime/NKUI
 
-Les tests :
-NkEchecsBanc.cpp contient un banc de vérification indépendant de l'affichage. Il vérifie notamment les valeurs PERFT, le roque, la prise en passant, la promotion, l'échec et mat, le pat, les coups illégaux et la mise en page sur différentes tailles d'écran.
+Ce que j'ai comparé :
 
-Le rapport règles/glue :
-- Règles : 749 lignes (NkEchecsRegles.cpp et NkEchecsRegles.h).
-- Affichage et application : 1 226 lignes (écran, jeu et main).
-- Banc de tests : 380 lignes.
-- Configuration Jenga : 214 lignes.
+1. NkDansRect :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp, lignes 38 à 40.
 
-Ce que je sais :
-Le projet est organisé en modules distincts. Le module des règles calcule les coups légaux et gère les principales règles des échecs : déplacements, roque, prise en passant, promotion, échec, mat, pat et nulles par matériel insuffisant ou règle des 50 coups.
+NkGuiRectContains :
+Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h, ligne 393.
 
-Le module écran calcule la disposition des éléments et dessine le plateau et les pièces. Le module jeu gère les interactions, les modes de jeu, les animations et les tours de l'ordinateur.
+Les deux fonctions reçoivent un rectangle et un point. Elles vérifient les mêmes limites : x et y supérieurs ou égaux au bord gauche et supérieur, et strictement inférieurs au bord droit et inférieur. Le comportement est identique. NkEchecs réécrit donc un contrôle géométrique déjà fourni par NKGui.
 
-Le jeu propose trois modes : joueur contre ordinateur, deux joueurs sur le même écran et ordinateur contre ordinateur.
+2. Les fonctions Texte, TexteDansBoite et MesurerW :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp, lignes 26 à 35.
 
-Ce que j'ignore encore :
-La nulle par répétition de position n'est pas implémentée. Le code le signale explicitement. Je ne peux pas non plus confirmer, à partir de la collecte seule, que toutes les plateformes déclarées fonctionnent réellement ni que tous les tests passent à l'exécution.
+Elles appellent respectivement NkTexteLargeur, NkTexte et NkTexteDansBoite, fournis par NKCanvas dans NkCanvasTexte.h. Elles servent de relais vers le module et ne réécrivent pas leur fonctionnement.
+
+3. NkEchecsGeometrie::CaseSous :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp, lignes 42 à 50.
+
+J'ai recherché dans NKMath, NKCanvas, NKGui et NKUI une fonction qui transforme un point en indices de ligne et de colonne, puis vérifie si ces indices correspondent à une case valide. Je n'ai pas trouvé d'équivalent réalisant exactement ces opérations. Cette fonction reste liée à la géométrie du jeu d'échecs.
+
+4. NkEchecsGeometrie::Calculer :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp, à partir de la ligne 53.
+
+J'ai comparé cette fonction aux fonctions de disposition et de calcul de mise en page des modules. NKCanvas fournit les dimensions de la fenêtre et les informations de zone de sécurité. NkEchecs utilise ces données pour calculer la disposition spécifique de son plateau, de ses panneaux et de ses éléments d'affichage. Je n'ai pas trouvé de fonction du module qui réalise exactement ce calcul propre au jeu.
+
+Ce que NkEchecs réécrit :
+
+- NkDansRect, dans Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp, lignes 38 à 40, reprend le comportement de NkGuiRectContains, dans Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h, ligne 393.
+
+Les autres fonctions comparées ne présentent pas de doublon confirmé : certaines délèguent leur travail aux modules, tandis que d'autres réalisent des calculs propres au jeu.
+
+Mon verdict : NE_TIENT_PAS — La promesse du fichier d'en-tête ne tient pas entièrement, car NkEchecs réécrit NkDansRect alors que NKGui fournit déjà NkGuiRectContains avec le même comportement et les mêmes limites géométriques.
