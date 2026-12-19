@@ -1,0 +1,124 @@
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main()
+{
+    string ligne;
+
+    unsigned long long binaires = 0;
+    unsigned long long textes = 0;
+    unsigned long long sommetsTotal = 0;
+
+    while (getline(cin, ligne))
+    {
+        if (ligne.empty())
+        {
+            continue;
+        }
+
+        stringstream ss(ligne);
+        string type;
+        ss >> type;
+
+        if (type == "FICHIER")
+        {
+            string nom;
+            unsigned long long taille, triangles;
+
+            ss >> nom >> taille >> triangles;
+
+            if (taille >= 84 &&
+                taille == 84ULL + 50ULL * triangles)
+            {
+                unsigned long long sommets = 3ULL * triangles;
+
+                cout << nom << " BINAIRE "
+                     << triangles << " TRIANGLES "
+                     << sommets << " SOMMETS\n";
+
+                binaires++;
+                sommetsTotal += sommets;
+            }
+            else
+            {
+                cout << nom << " TEXTE\n";
+                textes++;
+            }
+        }
+        else if (type == "EXPORT")
+        {
+            string nom;
+            unsigned long long triangles;
+
+            ss >> nom >> triangles;
+
+            unsigned long long taille =
+                84ULL + 50ULL * triangles;
+
+            cout << nom << " TAILLE "
+                 << taille << '\n';
+        }
+        else if (type == "SOURCE")
+        {
+            vector<string> gardees;
+            vector<string> perdues;
+
+            string propriete;
+
+            while (ss >> propriete)
+            {
+                if (propriete == "POSITION" ||
+                    propriete == "NORMALE")
+                {
+                    gardees.push_back(propriete);
+                }
+                else
+                {
+                    perdues.push_back(propriete);
+                }
+            }
+
+            cout << "GARDE";
+
+            if (gardees.empty())
+            {
+                cout << " AUCUNE";
+            }
+            else
+            {
+                for (const string& p : gardees)
+                {
+                    cout << " " << p;
+                }
+            }
+
+            cout << '\n';
+
+            cout << "PERDU";
+
+            if (perdues.empty())
+            {
+                cout << " AUCUNE";
+            }
+            else
+            {
+                for (const string& p : perdues)
+                {
+                    cout << " " << p;
+                }
+            }
+
+            cout << '\n';
+        }
+    }
+
+    cout << "BINAIRES " << binaires << '\n';
+    cout << "TEXTES " << textes << '\n';
+    cout << "SOMMETS " << sommetsTotal << '\n';
+
+    return 0;
+}
