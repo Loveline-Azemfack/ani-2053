@@ -1,1 +1,11 @@
-//
+﻿Commit du moteur : 93dfec7f5
+
+La conversion :
+Les coordonnées Z_UP sont converties de (x, y, z) vers (x, z, -y).
+Le fichier Y_UP conserve ses coordonnées sans conversion.
+
+Le symptôme :
+Sans conversion, un modèle conçu avec Z comme axe vertical peut apparaître couché ou tourné sur le côté dans un environnement qui utilise Y comme axe vertical.
+
+Sans lire le fichier :
+On peut observer une capture du modèle dans la scène et comparer son orientation avec le repère des axes ou un objet dont la verticale est connue. Si le modèle apparaît couché alors qu'il devrait être debout, cela peut révéler une mauvaise interprétation de l'axe vertical.
