@@ -1,0 +1,15 @@
+Test 1 - Aucun undo au depart : OK
+Test 2 - Suppression : OK
+Test 3 - Annulation suppression : OK
+Test 4 - Refaire suppression : OK
+Test 5 - Futur disponible apres undo : OK
+Test 6 - Nouvelle action efface redo : OK
+Test 7 - Cent modifications en un undo : OK
+Test 8 - Position initiale restauree : OK
+Test 9 - Deux gestes, deux undo : OK
+Test 10 - Historique limite : OK
+Test 11 - Undo puis redo exact : OK
+
+Tests reussis : 11
+Tests echoues : 0
+TOUS LES TESTS PASSENT

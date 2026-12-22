@@ -1,0 +1,16 @@
+commit : 93dfec7f5
+
+Ce que les tests prouvent :
+- L'historique commence sans action à annuler.
+- La suppression d'un élément peut être annulée puis rétablie.
+- Une nouvelle action efface les possibilités de redo précédentes.
+- Plusieurs modifications appartenant au même geste ne créent qu'une seule étape d'annulation.
+- Deux gestes distincts nécessitent deux annulations.
+- La profondeur maximale de l'historique est respectée.
+- Les positions des éléments sont restaurées lors de l'annulation et du rétablissement.
+
+Ce qu'ils ne prouvent pas :
+- L'intégration de NkRefHistorique dans l'application NkRef.
+- Le fonctionnement des raccourcis clavier Ctrl+Z et Ctrl+Y.
+- La restauration des traits de dessin (strokes), car les instantanés ne copient que les éléments (items) et l'élément actif (active).
+- Le fonctionnement de l'historique avec les textures et l'interface graphique de l'application.

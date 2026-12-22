@@ -1,0 +1,24 @@
+commit : 93dfec7f5
+
+La commande :
+git grep -n "boardDirty = true" -- Applications/NkRef
+
+Les sites :
+19 occurrences, toutes situées dans Applications/NkRef/src/NkRef/main.cpp.
+
+Avec Avant :
+649, 691, 728, 761, 1278, 1281, 1306, 1367, 1431, 1465, 1469, 1478, 1480, 1615, 1701, 1703.
+
+Sans Avant :
+aucun.
+
+Avec un numero de geste :
+1207, 1476, 1699.
+
+Ce que l'instantane ne couvre pas :
+L'instantane qui copie les elements de la planche (items) et l'element actif (active) ne couvre pas les traits dessinés (strokes). Il ne couvre pas non plus le compteur interne mNextId. Les tableaux de textures et de sources gérés séparément dans main.cpp doivent également être synchronisés avec les éléments de la planche lors d'une restauration.
+
+Mon verdict :
+LISTES_DIFFERENTES
+
+Les sites où boardDirty est mis à true ne correspondent pas tous directement au moment où il faut appeler Avant. Pour les modifications ponctuelles, Avant doit être appelé avant la modification. Pour les interactions continues, comme le déplacement, le redimensionnement, la rotation ou le réglage de l'opacité, il faut conserver un numéro de geste afin de ne créer qu'un seul état précédent pour toute l'interaction. De plus, l'instantané doit couvrir toutes les données nécessaires à une restauration correcte de la planche.
