@@ -1,0 +1,44 @@
+commit : 93dfec7f5
+
+La commande des inclusions :
+git grep -n -i "NkGraphDocument"
+
+Hors du dossier : 3
+
+Fichiers trouvés hors de Kernel/Runtime/NKGraph :
+
+1. Applications/NKEditMeshHarness/src/main.cpp
+   Code appartenant à un banc de non-régression. Il inclut NkGraphDocument.h et emploie NkEvalPlan ainsi que BuildPlan.
+
+2. Applications/NkMatGraphCheck/src/main.cpp
+   Code appartenant à un banc console de vérification du graphe de matériaux. Il inclut NkGraphDocument.h et emploie NkEvalPlan ainsi que BuildPlan.
+
+3. Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h
+   Fichier d'en-tête de code du renderer. Il inclut NkGraphDocument.h, mais n'emploie ni BuildPlan ni NkEvalPlan.
+
+Dont du code : 3
+
+Ceux qui l'emploient : 2
+
+La commande de la definition :
+git grep -n "BuildPlan"
+
+La definition :
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380
+
+Les mentions de BuildPlan trouvées comprennent :
+- Une déclaration dans NkGraphDocument.h:122.
+- Une définition dans NkGraphDocument.inl:380.
+- Des appels dans Applications/NKEditMeshHarness/src/main.cpp.
+- Des appels dans Applications/NkMatGraphCheck/src/main.cpp.
+- Des appels dans Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp.
+- Des commentaires dans NkGraphDocument.h et NkGraphGroup.inl, ainsi que dans NkMatGraphCheck/src/main.cpp.
+- Des mentions dans la documentation et les fichiers de spécification.
+
+Les 16 appels recensés sont dans des bancs ou harnais de vérification : 9 dans NKEditMeshHarness, 3 dans NkMatGraphCheck et 4 dans mesure_groupes.cpp.
+
+Appels hors des bancs : 0
+
+Mon verdict : SANS_CONSOMMATEUR
+
+Les recherches montrent que BuildPlan possède bien une définition et qu'il est appelé dans des bancs de vérification, mais aucun appel n'a été trouvé dans une bibliothèque ou dans un véritable consommateur du système. Les bancs vérifient le système sans constituer des consommateurs.

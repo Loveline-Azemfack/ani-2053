@@ -1,0 +1,9 @@
+commit : 93dfec7f5
+
+Ou cela s'arrete : VALIDATION
+
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:579
+
+Le temoin : 0, 5, 5. Le premier 0 montre que la valeur ne passe pas dans le graphe. Le deuxième 5 est le résultat du calcul isolé. Le troisième 5 est le résultat obtenu après autorisation de la conversion.
+
+Ce que le projet devra faire : Autoriser explicitement les conversions de types nécessaires avant de connecter les sockets. Le graphe pourra alors transmettre correctement la valeur au nœud destinataire.

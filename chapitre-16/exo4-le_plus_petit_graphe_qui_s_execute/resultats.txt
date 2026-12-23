@@ -1,0 +1,20 @@
+Premier essai (sans correction) :
+
+Connect execution : ok
+Connect donnee : type-incompatible
+BuildPlan : ok
+Nombre d'etapes : 3
+
+par le graphe : 0
+noeud seul : 5
+
+Apres correction :
+
+Connect execution : ok
+Connect donnee : ok
+BuildPlan : ok
+Nombre d'etapes : 3
+
+par le graphe : 5
+noeud seul : 5
+RESULTATS IDENTIQUES
